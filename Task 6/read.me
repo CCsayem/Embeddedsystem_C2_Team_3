@@ -15,13 +15,27 @@ Components
 1x push button
 Breadboard + jumper wires
 2x USB cable (for power/upload)
+
+
+
 Pins
-Main board: ped green = 11, ped red = 12, button = 2 (other side to GND)
-Traffic board: green = 7, yellow = 5, red = 6
+Main board: ped green = 11,
+ped red = 12,
+button = 2 (other side to GND)
+
+Traffic board:
+green = 7,
+yellow = 5,
+red = 6
+
+
+
 Wiring the boards
 Main TX (1) → Traffic RX (0)
 Main RX (0) ← Traffic TX (1)
 GND → GND (don't forget this one!!)
+
+
 How it works
 You press the button and the main board sends P.
 The traffic board waits for its next red.
