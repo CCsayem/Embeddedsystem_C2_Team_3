@@ -1,1 +1,32 @@
 
+Traffic Light with 2 Arduinos
+
+So basically I split the traffic light into two boards:
+
+Main board (main_pedestrian.ino): push button + pedestrian lights
+Traffic board (traffic_controller.ino): car lights (green, yellow, red)
+
+They talk over serial (TX/RX).
+
+Components
+2x Arduino Uno
+5x LED (car: red, yellow, green; pedestrian: red, green)
+5x 220 Ω resistor
+1x push button
+Breadboard + jumper wires
+2x USB cable (for power/upload)
+Pins
+Main board: ped green = 11, ped red = 12, button = 2 (other side to GND)
+Traffic board: green = 7, yellow = 5, red = 6
+Wiring the boards
+Main TX (1) → Traffic RX (0)
+Main RX (0) ← Traffic TX (1)
+GND → GND (don't forget this one!!)
+How it works
+You press the button and the main board sends P.
+The traffic board waits for its next red.
+Red stays on longer (9 s instead of 5 s).
+After 2 s it sends W and the pedestrian light goes green.
+2 s before the end it sends S and the pedestrian light goes red again.
+
+The cycle is: green 5 s → yellow 2 s → red 5/9 s → yellow 2 s → repeat.
